@@ -1,4 +1,4 @@
-# AXIAL LOGOS OMEGA — Industrial Deterministic Kernel
+© 2026 Cristian Popescu. Toate drepturile rezervate.Copierea, modificarea și redistribuirea componentelor din această arhitectură matematică (LOGOS DUAL) sunt permise în scopuri personale sau necomerciale, cu condiția obligatorie de a păstra intactă această notă de copyright și de a-l menționa pe Cristian Popescu drept autor original în toate fișierele și derivatele acestui cod.Utilizarea, integrarea, comercializarea sau exploatarea acestui software în scopuri comerciale, industriale sau de afaceri sunt strict interzise fără acordul scris prealabil și explicit al autorului, Cristian Popescu. Orice încălcare va fi raportată și sancționată conform legilor internaționale de proprietate intelectuală.# AXIAL LOGOS OMEGA — Industrial Deterministic Kernel
 
 AXIAL LOGOS OMEGA is an industrial-grade deterministic computation kernel designed to eliminate floating‑point instability, entropy, and cross‑architecture inconsistency. It provides bit‑identical results on any hardware, making it suitable for autonomous agents, industrial simulations, control systems, and mission‑critical computation.
 
