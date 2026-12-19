@@ -29,10 +29,13 @@ jobs:
               print(chr(10).join(failed))
               sys.exit(1)
           PY
-      - name: Verify C syntax
+      - name: Verify C syntax (userspace files; kernel LSM files need a kernel build)
         run: |
           status=0
-          for f in $(find . -name '*.c'); do echo "$f"; gcc -fsyntax-only "$f" || status=1; done
+          for f in $(find . -name '*.c'); do
+            if grep -Eq '#include <linux/(security|lsm_hooks|module)\.h>' "$f"; then echo "SKIP kernel-only: $f"; continue; fi
+            echo "$f"; gcc -fsyntax-only "$f" || status=1
+          done
           exit $status
       - name: Run Python tests
         run: |
