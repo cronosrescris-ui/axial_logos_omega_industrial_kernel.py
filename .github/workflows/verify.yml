@@ -1,0 +1,39 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify presentation
+        run: test -s README.md
+      - name: Verify Python syntax (no files written)
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          files = [f for f in sorted(pathlib.Path('.').rglob('*.py')) if '__pycache__' not in f.parts]
+          failed = []
+          for f in files:
+              try:
+                  compile(f.read_text(encoding='utf-8', errors='replace'), str(f), 'exec')
+              except SyntaxError as e:
+                  failed.append(f'{f}: {e}')
+          print(f'Checked {len(files)} Python files')
+          if failed:
+              print(chr(10).join(failed))
+              sys.exit(1)
+          PY
+      - name: Verify C syntax
+        run: |
+          status=0
+          for f in $(find . -name '*.c'); do echo "$f"; gcc -fsyntax-only "$f" || status=1; done
+          exit $status
+      - name: Run Python tests
+        run: |
+          for f in test_*.py; do [ -e "$f" ] || continue; echo "== $f"; timeout 60 python3 "$f"; done
